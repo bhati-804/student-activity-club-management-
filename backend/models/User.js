@@ -21,8 +21,13 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['student', 'admin'],
+    enum: ['student', 'admin', 'convenor'],
     default: 'student',
+  },
+  managingClub: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Club',
+    default: null,
   },
   clubsJoined: [
     {
